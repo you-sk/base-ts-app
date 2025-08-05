@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# Docker内でnpmコマンドを実行するためのラッパースクリプト
+
+# Dockerコンテナが存在しない場合は作成
+if ! docker compose ps | grep -q "base-ts-frontend-app-cli"; then
+    docker compose run --rm --service-ports cli npm install
+fi
+
+# npmコマンドをDockerコンテナ内で実行
+docker compose run --rm cli npm "$@"
